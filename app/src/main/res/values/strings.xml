@@ -1,0 +1,115 @@
+<resources>
+    <string name="app_name">Fuori Orario</string>
+    <string name="app_subtitle">Sfogo stealth da commesso</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">Timbra il Cartellino</string>
+    <string name="auth_body">Accedi con Google per salvare il tuo commesso 3D personalizzato, i temi degli 8 negozi e scalare la classifica online.</string>
+    <string name="auth_google_button">Accedi con Google</string>
+    <string name="auth_loading">Verifica turno in corso…</string>
+
+    <!-- Shops -->
+    <string name="shop_electronics">Elettronica</string>
+    <string name="shop_clothing">Abbigliamento</string>
+    <string name="shop_restaurant">Ristorazione</string>
+    <string name="shop_accessories">Accessori</string>
+
+    <string name="shop_electronics_desc">Garanzie scadute, PC spenti e sconti espositore.</string>
+    <string name="shop_clothing_desc">Saldi 50% + 50% gratis, camerini e taglie impossibili.</string>
+    <string name="shop_restaurant_desc">Piatti puliti ma "immangiabili" e tavolate alle 22:59.</string>
+    <string name="shop_accessories_desc">Pacchetti regalo per 2 euro e pagamenti in visibilità.</string>
+
+    <!-- Hub Navigation & Actions -->
+    <string name="hub_choose_shop">Scegli il tuo reparto</string>
+    <string name="hub_start_shift">INIZIA TURNO</string>
+    <string name="hub_customize">Personalizza</string>
+    <string name="hub_leaderboard">Classifica</string>
+    <string name="hub_diary">Diario Perle</string>
+    <string name="hub_settings">Impostazioni</string>
+    <string name="hub_sign_out">Esci turno</string>
+    <string name="hub_best_format">Record: %1$d</string>
+    <string name="hub_total_score_format">Totale: %1$d pt</string>
+
+    <!-- Customizer -->
+    <string name="customizer_title">Personalizza</string>
+    <string name="customizer_tab_clerk">Commesso 3D</string>
+    <string name="customizer_tab_shop">Tema Negozio</string>
+    <string name="customizer_badge_label">Nome sul cartellino</string>
+    <string name="customizer_skin_label">Carnagione</string>
+    <string name="customizer_hair_style_label">Capelli</string>
+    <string name="customizer_hair_color_label">Colore capelli</string>
+    <string name="customizer_accessory_label">Accessorio</string>
+    <string name="customizer_uniform_label">Colore divisa</string>
+    <string name="customizer_shop_name_label">Nome insegna negozio</string>
+    <string name="customizer_shop_theme_label">Variante tema del reparto</string>
+    <string name="customizer_save">SALVA MODIFICHE</string>
+    <string name="customizer_saved">Configurazione salvata sul cloud!</string>
+
+    <!-- Leaderboard -->
+    <string name="leaderboard_title">Classifica Online</string>
+    <string name="leaderboard_tab_general">Generale</string>
+    <string name="leaderboard_empty">Nessun turno registrato ancora. Inizia un turno per entrare in classifica!</string>
+    <string name="leaderboard_you_badge">TU</string>
+    <string name="leaderboard_ejected_format">%1$d cacciati</string>
+    <string name="leaderboard_retry">Riprova</string>
+
+    <!-- Diary -->
+    <string name="diary_title">Diario delle Perle</string>
+    <string name="diary_progress_format">%1$d / %2$d frasi assurde sbloccate</string>
+    <string name="diary_locked_hint">Gioca in questo reparto per sbloccare questa perla dei clienti…</string>
+
+    <!-- Gameplay HUD -->
+    <string name="hud_wave_format">Ondata %1$d</string>
+    <string name="hud_patience">PAZIENZA</string>
+    <string name="hud_rage">SFOGO</string>
+    <string name="hud_rage_ready">SFOGO!</string>
+    <string name="hud_rage_active">SFOGO ATTIVO!</string>
+    <string name="hud_hide">NASCONDITI</string>
+    <string name="hud_unhide">ESCI</string>
+    <string name="hud_hidden_badge">NASCOSTO</string>
+    <string name="hud_boss_alert">ATTENZIONE: CLIENTE BOSS!</string>
+    <string name="hud_manager_alert">IL CAPO TI STA CONTROLLANDO!</string>
+    <string name="hud_drag_hint">Trascina per muovere il commesso • Evita i coni visivi</string>
+
+    <!-- Dialogue Encounter -->
+    <string name="dialogue_customer_title">Richiesta Assurda!</string>
+    <string name="dialogue_boss_title">CLIENTE BOSS!</string>
+    <string name="dialogue_diplomatic_tag">DIPLOMATICA</string>
+    <string name="dialogue_diplomatic_effect">Sicura • +24% Sfogo</string>
+    <string name="dialogue_sarcastic_tag">SARCASTICA</string>
+    <string name="dialogue_sarcastic_effect">Punti x2 • Rischio Capo!</string>
+
+    <!-- Pause & Shift End -->
+    <string name="pause_title">Pausa Caffè</string>
+    <string name="action_resume">RIPRENDI TURNO</string>
+    <string name="action_restart">RICOMINCIA</string>
+    <string name="action_back_hub">TORNA AI NEGOZI</string>
+    <string name="action_close">Chiudi</string>
+
+    <string name="result_survived_title">Turno Sopravvissuto!</string>
+    <string name="result_burnout_title">Esaurimento Nervoso!</string>
+    <string name="result_new_record">NUOVO RECORD NEL REPARTO</string>
+    <string name="result_score">Punteggio</string>
+    <string name="result_dodged">Schivati</string>
+    <string name="result_ejected">Cacciati (Sfogo)</string>
+    <string name="result_sarcastic">Frecciatine</string>
+    <string name="result_play_again">ALTRO TURNO</string>
+    <string name="result_open_leaderboard">VEDI CLASSIFICA</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Impostazioni Turno</string>
+    <string name="settings_sound_title">Effetti sonori</string>
+    <string name="settings_sound_desc">Campanelli, voci comiche e segnali del Capo</string>
+    <string name="settings_haptics_title">Vibrazione tattile</string>
+    <string name="settings_haptics_desc">Feedback aptico durante gli incontri e lo Sfogo</string>
+
+    <!-- Accessibility -->
+    <string name="cd_hero_diorama">Diorama 3D del centro commerciale con commesso nascosto</string>
+    <string name="cd_pause">Metti in pausa il turno</string>
+    <string name="cd_settings">Apri impostazioni</string>
+    <string name="cd_leaderboard">Apri classifica online</string>
+    <string name="cd_diary">Apri diario delle perle</string>
+    <string name="cd_customize">Personalizza personaggio e negozio</string>
+    <string name="cd_back">Torna indietro</string>
+    <string name="cd_sound_toggle">Attiva o disattiva audio</string>
+</resources>

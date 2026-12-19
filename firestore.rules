@@ -1,0 +1,207 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidShopName(name) {
+      return name is string && name.size() >= 1 && name.size() <= 28;
+    }
+
+    function isValidShopTheme(theme) {
+      return theme is int && theme >= 0 && theme <= 2;
+    }
+
+    function isValidShopScore(score) {
+      return score is int && score >= 0 && score <= 999999;
+    }
+
+    function isValidAvatarFields(data) {
+      return data.badgeName is string && data.badgeName.size() >= 1 && data.badgeName.size() <= 24 &&
+             data.skinToneIndex is int && data.skinToneIndex >= 0 && data.skinToneIndex <= 5 &&
+             data.hairStyleIndex is int && data.hairStyleIndex >= 0 && data.hairStyleIndex <= 4 &&
+             data.hairColorIndex is int && data.hairColorIndex >= 0 && data.hairColorIndex <= 5 &&
+             data.accessoryIndex is int && data.accessoryIndex >= 0 && data.accessoryIndex <= 4 &&
+             data.uniformColorIndex is int && data.uniformColorIndex >= 0 && data.uniformColorIndex <= 5;
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.language is string && data.language in ['IT', 'EN'] &&
+             isValidAvatarFields(data) &&
+             isValidShopName(data.electronicsName) && isValidShopTheme(data.electronicsTheme) &&
+             isValidShopName(data.clothingName) && isValidShopTheme(data.clothingTheme) &&
+             isValidShopName(data.restaurantName) && isValidShopTheme(data.restaurantTheme) &&
+             isValidShopName(data.accessoriesName) && isValidShopTheme(data.accessoriesTheme) &&
+             isValidShopName(data.supermarketName) && isValidShopTheme(data.supermarketTheme) &&
+             isValidShopName(data.pharmacyName) && isValidShopTheme(data.pharmacyTheme) &&
+             isValidShopName(data.tobacconistName) && isValidShopTheme(data.tobacconistTheme) &&
+             isValidShopName(data.cafeName) && isValidShopTheme(data.cafeTheme) &&
+             data.unlockedQuoteIds is list && data.unlockedQuoteIds.size() <= 120 &&
+             (data.unlockedQuoteIds.size() == 0 || data.unlockedQuoteIds[0] is string) &&
+             data.wishlistedPerks is list && data.wishlistedPerks.size() <= 10 &&
+             (data.wishlistedPerks.size() == 0 || data.wishlistedPerks[0] is string) &&
+             data.totalEjected is int && data.totalEjected >= 0 && data.totalEjected <= 1000000 &&
+             data.gamesPlayed is int && data.gamesPlayed >= 0 && data.gamesPlayed <= 1000000 &&
+             data.soundEnabled is bool &&
+             data.hapticsEnabled is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidLeaderboardEntry(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.visibility is string && data.visibility == 'public' &&
+             isValidAvatarFields(data) &&
+             data.favoriteShop is string &&
+             data.favoriteShop in [
+               'ELECTRONICS', 'CLOTHING', 'RESTAURANT', 'ACCESSORIES',
+               'SUPERMARKET', 'PHARMACY', 'TOBACCONIST', 'CAFE'
+             ] &&
+             isValidShopName(data.favoriteShopName) &&
+             isValidShopScore(data.bestElectronics) &&
+             isValidShopScore(data.bestClothing) &&
+             isValidShopScore(data.bestRestaurant) &&
+             isValidShopScore(data.bestAccessories) &&
+             isValidShopScore(data.bestSupermarket) &&
+             isValidShopScore(data.bestPharmacy) &&
+             isValidShopScore(data.bestTobacconist) &&
+             isValidShopScore(data.bestCafe) &&
+             data.totalScore is int &&
+             data.totalScore == (
+               data.bestElectronics + data.bestClothing + data.bestRestaurant + data.bestAccessories +
+               data.bestSupermarket + data.bestPharmacy + data.bestTobacconist + data.bestCafe
+             ) &&
+             data.totalEjected is int && data.totalEjected >= 0 && data.totalEjected <= 1000000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().keys().hasAll([
+                         'userId', 'badgeName', 'language',
+                         'skinToneIndex', 'hairStyleIndex', 'hairColorIndex', 'accessoryIndex', 'uniformColorIndex',
+                         'electronicsName', 'electronicsTheme', 'clothingName', 'clothingTheme',
+                         'restaurantName', 'restaurantTheme', 'accessoriesName', 'accessoriesTheme',
+                         'supermarketName', 'supermarketTheme', 'pharmacyName', 'pharmacyTheme',
+                         'tobacconistName', 'tobacconistTheme', 'cafeName', 'cafeTheme',
+                         'unlockedQuoteIds', 'wishlistedPerks', 'totalEjected', 'gamesPlayed',
+                         'soundEnabled', 'hapticsEnabled', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'badgeName', 'language',
+                         'skinToneIndex', 'hairStyleIndex', 'hairColorIndex', 'accessoryIndex', 'uniformColorIndex',
+                         'electronicsName', 'electronicsTheme', 'clothingName', 'clothingTheme',
+                         'restaurantName', 'restaurantTheme', 'accessoriesName', 'accessoriesTheme',
+                         'supermarketName', 'supermarketTheme', 'pharmacyName', 'pharmacyTheme',
+                         'tobacconistName', 'tobacconistTheme', 'cafeName', 'cafeTheme',
+                         'unlockedQuoteIds', 'wishlistedPerks', 'totalEjected', 'gamesPlayed',
+                         'soundEnabled', 'hapticsEnabled', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt && (
+                         // Action: Update custom puppet, shop themes, language, or settings
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'badgeName', 'language',
+                           'skinToneIndex', 'hairStyleIndex', 'hairColorIndex', 'accessoryIndex', 'uniformColorIndex',
+                           'electronicsName', 'electronicsTheme', 'clothingName', 'clothingTheme',
+                           'restaurantName', 'restaurantTheme', 'accessoriesName', 'accessoriesTheme',
+                           'supermarketName', 'supermarketTheme', 'pharmacyName', 'pharmacyTheme',
+                           'tobacconistName', 'tobacconistTheme', 'cafeName', 'cafeTheme',
+                           'soundEnabled', 'hapticsEnabled', 'updatedAt'
+                         ]) ||
+                         // Action: Toggle future non-invasive supporter perk wishlist
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'wishlistedPerks', 'updatedAt'
+                         ]) ||
+                         // Action: Record completed shift stats & unlocked quotes
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'unlockedQuoteIds', 'totalEjected', 'gamesPlayed', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    match /leaderboard/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || (resource != null && existing().visibility == 'public'));
+      allow list: if isSignedIn() && resource.data.visibility == 'public';
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().keys().hasAll([
+                         'userId', 'visibility', 'badgeName',
+                         'skinToneIndex', 'hairStyleIndex', 'hairColorIndex', 'accessoryIndex', 'uniformColorIndex',
+                         'favoriteShop', 'favoriteShopName',
+                         'bestElectronics', 'bestClothing', 'bestRestaurant', 'bestAccessories',
+                         'bestSupermarket', 'bestPharmacy', 'bestTobacconist', 'bestCafe',
+                         'totalScore', 'totalEjected', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'visibility', 'badgeName',
+                         'skinToneIndex', 'hairStyleIndex', 'hairColorIndex', 'accessoryIndex', 'uniformColorIndex',
+                         'favoriteShop', 'favoriteShopName',
+                         'bestElectronics', 'bestClothing', 'bestRestaurant', 'bestAccessories',
+                         'bestSupermarket', 'bestPharmacy', 'bestTobacconist', 'bestCafe',
+                         'totalScore', 'totalEjected', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidLeaderboardEntry(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       isValidLeaderboardEntry(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().visibility == existing().visibility &&
+                       incoming().createdAt == existing().createdAt && (
+                         // Action: Sync avatar & custom shop name
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'badgeName', 'skinToneIndex', 'hairStyleIndex', 'hairColorIndex',
+                           'accessoryIndex', 'uniformColorIndex',
+                           'favoriteShop', 'favoriteShopName', 'updatedAt'
+                         ]) ||
+                         // Action: Post improved shift score
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'favoriteShop', 'favoriteShopName',
+                           'bestElectronics', 'bestClothing', 'bestRestaurant', 'bestAccessories',
+                           'bestSupermarket', 'bestPharmacy', 'bestTobacconist', 'bestCafe',
+                           'totalScore', 'totalEjected', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+  }
+}

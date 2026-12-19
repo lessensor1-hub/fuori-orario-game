@@ -1,0 +1,6 @@
+{
+  "name": "Fuori Orario",
+  "description": "Gioco gestionale stealth isometrico in stile puppet 3D per sopravvivere alle richieste assurde dei clienti in 4 negozi con classifica online.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

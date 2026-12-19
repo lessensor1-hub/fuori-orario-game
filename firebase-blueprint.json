@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player configuration storing custom 3D puppet clerk appearance, custom themes and names for all 8 Italian shops, bilingual language preference, unlocked quotes, non-invasive perk wishlists, and audio/haptics settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "badgeName": { "type": "string", "description": "Custom employee badge display name (1-24 chars)." },
+        "language": { "type": "string", "enum": ["IT", "EN"], "description": "Selected UI and dialogue language." },
+        "skinToneIndex": { "type": "integer" },
+        "hairStyleIndex": { "type": "integer" },
+        "hairColorIndex": { "type": "integer" },
+        "accessoryIndex": { "type": "integer" },
+        "uniformColorIndex": { "type": "integer" },
+        "electronicsName": { "type": "string" },
+        "electronicsTheme": { "type": "integer" },
+        "clothingName": { "type": "string" },
+        "clothingTheme": { "type": "integer" },
+        "restaurantName": { "type": "string" },
+        "restaurantTheme": { "type": "integer" },
+        "accessoriesName": { "type": "string" },
+        "accessoriesTheme": { "type": "integer" },
+        "supermarketName": { "type": "string" },
+        "supermarketTheme": { "type": "integer" },
+        "pharmacyName": { "type": "string" },
+        "pharmacyTheme": { "type": "integer" },
+        "tobacconistName": { "type": "string" },
+        "tobacconistTheme": { "type": "integer" },
+        "cafeName": { "type": "string" },
+        "cafeTheme": { "type": "integer" },
+        "unlockedQuoteIds": { "type": "array", "description": "Bounded list of unlocked quote IDs (max 120)." },
+        "wishlistedPerks": { "type": "array", "description": "Bounded list of future non-invasive cosmetic perk IDs (max 10)." },
+        "totalEjected": { "type": "integer" },
+        "gamesPlayed": { "type": "integer" },
+        "soundEnabled": { "type": "boolean" },
+        "hapticsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "badgeName", "language",
+        "skinToneIndex", "hairStyleIndex", "hairColorIndex", "accessoryIndex", "uniformColorIndex",
+        "electronicsName", "electronicsTheme", "clothingName", "clothingTheme",
+        "restaurantName", "restaurantTheme", "accessoriesName", "accessoriesTheme",
+        "supermarketName", "supermarketTheme", "pharmacyName", "pharmacyTheme",
+        "tobacconistName", "tobacconistTheme", "cafeName", "cafeTheme",
+        "unlockedQuoteIds", "wishlistedPerks", "totalEjected", "gamesPlayed",
+        "soundEnabled", "hapticsEnabled", "createdAt", "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public player leaderboard record containing best shift scores across all 8 shop types, aggregated total score, and custom 3D puppet avatar indices without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "badgeName": { "type": "string" },
+        "skinToneIndex": { "type": "integer" },
+        "hairStyleIndex": { "type": "integer" },
+        "hairColorIndex": { "type": "integer" },
+        "accessoryIndex": { "type": "integer" },
+        "uniformColorIndex": { "type": "integer" },
+        "favoriteShop": { "type": "string", "enum": ["ELECTRONICS", "CLOTHING", "RESTAURANT", "ACCESSORIES", "SUPERMARKET", "PHARMACY", "TOBACCONIST", "CAFE"] },
+        "favoriteShopName": { "type": "string" },
+        "bestElectronics": { "type": "integer" },
+        "bestClothing": { "type": "integer" },
+        "bestRestaurant": { "type": "integer" },
+        "bestAccessories": { "type": "integer" },
+        "bestSupermarket": { "type": "integer" },
+        "bestPharmacy": { "type": "integer" },
+        "bestTobacconist": { "type": "integer" },
+        "bestCafe": { "type": "integer" },
+        "totalScore": { "type": "integer" },
+        "totalEjected": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "visibility", "badgeName",
+        "skinToneIndex", "hairStyleIndex", "hairColorIndex", "accessoryIndex", "uniformColorIndex",
+        "favoriteShop", "favoriteShopName",
+        "bestElectronics", "bestClothing", "bestRestaurant", "bestAccessories",
+        "bestSupermarket", "bestPharmacy", "bestTobacconist", "bestCafe",
+        "totalScore", "totalEjected", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private player profile, custom puppet and 8-shop configurations, language, wishlisted supporter perks, and unlocked quotes."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public online leaderboard entries scoped by visibility='public' across general and 8 separate shop rankings."
+    }
+  }
+}
